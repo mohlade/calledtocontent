@@ -2005,7 +2005,7 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 }
 .member-photo-side {
   display: grid;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
   gap: 16px;
   min-height: 0;
 }
@@ -2018,7 +2018,7 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 }
 .photo-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .photo-gallery img {
@@ -2032,7 +2032,7 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 
 .photo-strip {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: clamp(28px, 4vw, 44px);
 }
@@ -2047,17 +2047,16 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 @media (max-width: 900px) {
   .member-photos { grid-template-columns: 1fr; }
   .member-photo-main img { min-height: 0; aspect-ratio: 3 / 2; }
-  .member-photo-side { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .member-photo-side { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; }
   .member-photo-side img { min-height: 0; aspect-ratio: 1 / 1; }
   .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .photo-strip { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 560px) {
   .member-photo-side { grid-template-columns: 1fr; }
   .member-photo-side img { aspect-ratio: 4 / 3; }
   .photo-gallery { grid-template-columns: 1fr; }
-  .photo-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .photo-strip { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
