@@ -50,9 +50,11 @@ are edited directly.
 Media lives in `public/media/`:
 
 - `ctc-logo.png`, `ctc-logo-ink.png`, `ctc-logo-cream.png` — real CTC logos
-- `grain-fire-water.jpg` — brand texture / hero poster
+- `ctc-poster.jpg` — hero / film poster frame (from the intro film)
+- `ctc-hero.mp4` — short silent hero loop (1280×720, ~1.5 MB)
+- `ctc-intro.mp4` — full intro film with audio (1080p, ~35 MB)
 - `templates/` — template preview images
-- `ctc-intro.mp4` — drop the intro film here; the hero and film modal pick it up
+- `events/` — real event photography, resized for web
 
 ---
 
@@ -88,9 +90,31 @@ curl http://localhost:3000/api/courses
 ### Launch list
 
 The footer newsletter and the course "Tell me first" form POST to `/api/notify`.
-Entries are stored in `data/notifications.json` (git-ignored) until an email
-provider is connected. Replace `app.post("/api/notify", ...)` in `server.js` with
-your provider (Kajabi form, Mailchimp, ConvertKit, etc.) when ready.
+Locally, entries are stored in `data/notifications.json` (git-ignored).
+
+On Vercel the filesystem is ephemeral, so set `NOTIFY_WEBHOOK_URL` to a Zapier,
+Make, Mailchimp or ConvertKit webhook that accepts a JSON POST of
+`{ email, source, at }`. Until that is set, the Vercel endpoint returns an honest
+"sign-ups aren't connected yet" message instead of pretending to save the email.
+
+---
+
+## Deploying to Vercel
+
+The repo includes `vercel.json` and a set of serverless functions in `api/`.
+
+1. In Vercel, **Add New → Project** and import `mohlade/calledtocontent`.
+2. Framework preset: **Other**. Build command, output directory, clean URLs and
+   cache headers are already defined in `vercel.json`.
+3. Add the environment variables from `.env.example` (Kajabi checkout URLs,
+   login URL, optional Kajabi API credentials, `NOTIFY_WEBHOOK_URL`).
+4. Deploy. `public/` is served from the CDN, so the 35 MB film streams normally;
+   it never passes through a function's 4.5 MB response limit.
+
+`/api/config`, `/api/health`, `/api/courses`, `/api/notify` and
+`/api/kajabi/webhook` are the Vercel versions of the Express routes. The Express
+server remains for local development. On Vercel, `/api/notify` needs
+`NOTIFY_WEBHOOK_URL`; the other endpoints work with the same environment variables.
 
 ---
 
