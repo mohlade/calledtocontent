@@ -96,6 +96,7 @@ function navHtml(active) {
 }
 
 const year = String(new Date().getFullYear());
+const siteUrl = (process.env.SITE_URL || "").replace(/\/+$/, "");
 
 for (const page of pages) {
   const body = fs.readFileSync(path.join(srcDir, "pages", `${page.slug}.html`), "utf8");
@@ -106,6 +107,7 @@ for (const page of pages) {
     .replaceAll("{{BODYCLASS}}", bodyClass)
     .replaceAll("{{PAGE}}", page.slug)
     .replaceAll("{{NAV}}", navHtml(page.slug))
+    .replaceAll("{{SITE_URL}}", siteUrl)
     .concat(body)
     .concat(foot.replaceAll("{{YEAR}}", year));
 
