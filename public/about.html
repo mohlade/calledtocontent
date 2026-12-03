@@ -28,8 +28,8 @@
 
   <!-- ============ announcement ============ -->
   <div class="announce" id="announce">
-    <p><span class="announce-dot"></span> Doors open 05.12.2026 &bull; memberships, events and templates</p>
-    <a href="/membership">See membership</a>
+    <p id="announceText"><span class="announce-dot"></span> Membership opens 05.12.2026 &bull; one membership, one price</p>
+    <a href="/membership" id="announceLink">See what's included</a>
     <button class="announce-close" id="announceClose" aria-label="Dismiss announcement"></button>
   </div>
 
@@ -46,9 +46,9 @@
         <a href="/membership">Membership</a>
         <a href="/events">Events</a>
         <a href="/templates">Templates</a>
-        <a href="/community">Community</a>
+        <a href="/community">Collective</a>
         <a href="/about" aria-current="page">About</a>
-        <a href="/course">Course <span class="nav-soon">Soon</span></a>
+        <a href="/course">Course <span class="nav-soon">Soon 2027</span></a>
         <a class="nav-login" href="/community" data-login>Member login</a>
       </nav>
 
@@ -153,11 +153,11 @@
           <p class="reveal">Email is the best way to reach us. A real person reads every message, usually within a couple of days.</p>
         </div>
         <div class="contact-card reveal">
-          <div class="contact-row"><span>Email</span><a href="mailto:hello@calledtocontent.com">hello@calledtocontent.com</a></div>
+          <div class="contact-row"><span>Email</span><a href="mailto:calledtocontent@gmail.com">calledtocontent@gmail.com</a></div>
           <div class="contact-row"><span>Instagram</span><a href="https://www.instagram.com/calledtocontent">@calledtocontent</a></div>
           <div class="contact-row"><span>TikTok</span><a href="https://www.tiktok.com/@calledtocontent">@calledtocontent</a></div>
           <div class="contact-row"><span>Based</span><span>London, UK &middot; online everywhere</span></div>
-          <div class="contact-row"><span>Press &amp; partnerships</span><a href="mailto:hello@calledtocontent.com?subject=Partnership">hello@calledtocontent.com</a></div>
+          <div class="contact-row"><span>Press &amp; partnerships</span><a href="mailto:calledtocontent@gmail.com?subject=Partnership">calledtocontent@gmail.com</a></div>
           <p class="contact-note">For membership or checkout support, include the email you used to join and we'll sort it faster.</p>
         </div>
       </div>
@@ -173,8 +173,8 @@
             <h2 id="ctaTitle">You're already called. <em>Come make the thing.</em></h2>
             <p>Join a small room of creators who are building visible, sustainable businesses &mdash; one honest post at a time.</p>
             <div class="cta-actions">
-              <a class="btn btn-coral" href="/membership">Choose your membership</a>
-              <a class="btn btn-glass-dark" href="/events">Try a Coffee &amp; Create <span>&pound;10</span></a>
+              <a class="btn btn-coral" href="/membership">Join the Collective</a>
+              <a class="btn btn-glass-dark" href="/events">Coffee &amp; Create &mdash; &pound;12.99</a>
             </div>
           </div>
           <div class="cta-mark" aria-hidden="true">t</div>
@@ -191,11 +191,11 @@
           <a class="brand" href="/" aria-label="Called to Content, home">
             <img class="brand-logo footer-logo" src="/media/ctc-logo-cream.png" alt="Called to Content" />
           </a>
-          <p>A membership for freelancers and creators turning their online presence into real opportunities.</p>
+          <p>A membership for freelancers, creators and founders turning their online presence into real opportunities.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/calledtocontent">Instagram</a>
             <a href="https://www.tiktok.com/@calledtocontent">TikTok</a>
-            <a href="mailto:hello@calledtocontent.com">Email</a>
+            <a href="mailto:calledtocontent@gmail.com">Email</a>
           </div>
         </div>
 
@@ -204,8 +204,8 @@
             <h3>Explore</h3>
             <a href="/membership">Membership</a>
             <a href="/events">Events</a>
-            <a href="/templates">Template bundle</a>
-            <a href="/community">Members' space</a>
+            <a href="/templates">ACE Carousel System</a>
+            <a href="/community">The Collective</a>
             <a href="/course">The course</a>
           </div>
           <div class="footer-col">
@@ -215,15 +215,11 @@
             <a href="/about#contact">Contact</a>
             <a href="/community" data-login>Member login</a>
           </div>
-          <div class="footer-col footer-news">
-            <h3>A letter, sometimes</h3>
-            <p>Notes on visibility, creativity and building a business that feels like you. No noise.</p>
-            <form class="newsletter" id="newsletter" data-source="footer">
-              <label class="sr-only" for="newsletterEmail">Email address</label>
-              <input id="newsletterEmail" type="email" placeholder="you@studio.com" required />
-              <button type="submit" aria-label="Subscribe">&rarr;</button>
-            </form>
-            <p class="newsletter-note" id="newsletterNote">One letter a month. Unsubscribe anytime.</p>
+          <div class="footer-col footer-news" id="newsletter">
+            <!-- Kajabi newsletter form. The embed supplies its own heading and copy. -->
+            <div class="kajabi-embed">
+              <script src="https://called-to-content.mykajabi.com/forms/2149802624/embed.js"></script>
+            </div>
           </div>
         </div>
       </div>
@@ -231,9 +227,9 @@
       <div class="footer-bottom">
         <p>&copy; <span id="year">2026</span> Called to Content. All rights reserved.</p>
         <div class="footer-legal">
-          <a href="/about#contact">Privacy</a>
-          <a href="/about#contact">Terms</a>
-          <a href="/about#contact">Refund policy</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/refund">Refund policy</a>
           <button class="back-top" type="button" id="backTop">Back to top</button>
         </div>
       </div>

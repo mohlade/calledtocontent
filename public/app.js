@@ -1,20 +1,20 @@
 /* ============================================================
    Called to Content — front-end interactions
    ------------------------------------------------------------
-   Kajabi checkout links live in the KAJABI object below. Paste the
-   offer checkout URLs (and the members' login URL) from Kajabi and
-   every CTA on the page will use them automatically.
+   Checkout, booking and login links can be set in .env and are
+   read from /api/config at runtime. Membership checkout is a
+   normal link on /membership; the rest are handled here.
    ============================================================ */
 
 const KAJABI = {
   checkout: {
-    tier1: "",     // Kajabi offer checkout URL — Coffee Club £19.99/mo
-    tier2: "",     // Kajabi offer checkout URL — The Collective £49.99/mo
-    coffee: "",    // Kajabi offer checkout URL — Coffee & Create £10
-    workshop: "",  // Kajabi offer checkout URL — workshop ticket
-    bundle: "",    // Kajabi offer checkout URL — template bundle
+    bundle: "",    // Kajabi offer checkout URL — ACE Carousel System £39.99
   },
-  login: "",       // Kajabi members' login URL
+  booking: {
+    coffee: "",    // Luma — Coffee & Create
+    events: "",    // Ticket Tailor — online and face-to-face events
+  },
+  login: "",       // Kajabi community / members' login URL
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -26,6 +26,7 @@ fetch("/api/config")
   .then((config) => {
     if (!config) return;
     Object.assign(KAJABI.checkout, config.checkout || {});
+    Object.assign(KAJABI.booking, config.booking || {});
     if (config.login) KAJABI.login = config.login;
   })
   .catch(() => { /* the page still works without the config */ });
@@ -56,6 +57,24 @@ function toast(message) {
     bar.hidden = true;
     try { sessionStorage.setItem("ctc-announce", "dismissed"); } catch (_) { /* noop */ }
   });
+
+  /* After launch day the banner stops saying "opens". */
+  const today = new Date();
+  const launch = "2026-12-05";
+  const localDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+  if (localDate >= launch) {
+    const text = $("#announceText");
+    const link = $("#announceLink");
+    if (text) text.innerHTML = '<span class="announce-dot"></span> Membership is open &bull; one membership, one price';
+    if (link) {
+      link.textContent = "Join the Collective";
+      link.href = "/membership";
+    }
+  }
 })();
 
 /* ---------------- header / nav ---------------- */
@@ -132,7 +151,25 @@ document.addEventListener("click", (e) => {
     const href = checkout.getAttribute("href");
     if (href && href !== "#") return; // let links to membership/events work
     e.preventDefault();
-    toast("Checkout opens on 5 December. Join the letter below and we'll send the link.");
+    toast("The bundle checkout is being connected. Email calledtocontent@gmail.com and we'll send the link.");
+    return;
+  }
+
+  const booking = e.target.closest("[data-booking]");
+  if (booking) {
+    const key = booking.getAttribute("data-booking");
+    const url = KAJABI.booking[key];
+    if (url) {
+      e.preventDefault();
+      window.location.href = url;
+      return;
+    }
+    e.preventDefault();
+    toast(
+      key === "coffee"
+        ? "Coffee & Create booking opens soon. Join the list in the footer to hear first."
+        : "Event booking opens soon. Join the list in the footer to hear first."
+    );
     return;
   }
 
@@ -225,64 +262,10 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-/* ---------------- newsletter + course launch list ---------------- */
-(function notifyForms() {
-  const forms = $$("#newsletter, #courseNotify");
-  if (!forms.length) return;
-
-  forms.forEach((form) => {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = form.querySelector('input[type="email"]');
-      const button = form.querySelector('button[type="submit"]');
-      const note = form.id === "courseNotify" ? $("#courseNote") : $("#newsletterNote");
-      const email = input?.value.trim() || "";
-
-      if (!email) {
-        if (note) note.textContent = "Add your email first.";
-        input?.focus();
-        return;
-      }
-
-      const original = button?.textContent;
-      if (button) {
-        button.disabled = true;
-        button.textContent = "Sending…";
-      }
-
-      try {
-        const response = await fetch("/api/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, source: form.dataset.source || form.id }),
-        });
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) throw new Error(data.error || "Could not save that right now.");
-
-        input.value = "";
-        if (note) {
-          note.textContent =
-            form.id === "courseNotify"
-              ? "You're on the list. You'll hear the launch date first."
-              : "You're on the list. One letter a month, no noise.";
-        }
-        toast(
-          form.id === "courseNotify"
-            ? "You're on the course list. We'll be in touch."
-            : "You're on the list. One letter a month, no noise."
-        );
-      } catch (error) {
-        if (note) note.textContent = error.message;
-        toast(error.message);
-      } finally {
-        if (button) {
-          button.disabled = false;
-          button.textContent = original;
-        }
-      }
-    });
-  });
+/* ---------------- Kajabi footer form ---------------- */
+(function kajabiForm() {
+  const struggle = document.getElementById("form_submission_custom_1");
+  if (struggle) struggle.placeholder = "Content struggle";
 })();
 
 /* ---------------- back to top + year ---------------- */

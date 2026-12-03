@@ -22,7 +22,7 @@ const navItems = [
   { slug: "membership", href: "/membership", label: "Membership" },
   { slug: "events", href: "/events", label: "Events" },
   { slug: "templates", href: "/templates", label: "Templates" },
-  { slug: "community", href: "/community", label: "Community" },
+  { slug: "community", href: "/community", label: "Collective" },
   { slug: "about", href: "/about", label: "About" },
   { slug: "course", href: "/course", label: "Course", soon: true },
 ];
@@ -31,37 +31,37 @@ const pages = [
   {
     slug: "home",
     out: "index.html",
-    title: "Called to Content — Membership, events & templates for creators",
+    title: "Called to Content — Membership for freelancers, creators and founders",
     description:
-      "A membership for freelancers and creators: monthly Coffee & Create sessions, live workshops, 90 carousel templates and a community that keeps you accountable.",
+      "One membership at £49.99 a month: monthly group coaching, a 1-1 ACE content audit, event recaps and masterclasses, and the ACE Carousel System for the first 10 members.",
   },
   {
     slug: "membership",
     out: "membership.html",
     title: "Membership — Called to Content",
     description:
-      "Two ways to belong: Coffee Club at £19.99/month and The Collective at £49.99/month. Monthly Coffee & Create, live workshops, templates and community.",
+      "The Called to Content Collective: one membership at £49.99 a month. Monthly group coaching, a 1-1 ACE content audit, event recaps and masterclasses, plus the ACE Carousel System for the first 10 members.",
   },
   {
     slug: "events",
     out: "events.html",
     title: "Events & Coffee & Create — Called to Content",
     description:
-      "In-person Coffee & Create mornings in London and focused online workshops. See what's on and book a seat.",
+      "Coffee & Create mornings in London and focused online workshops. Dates are being confirmed — join the list to hear first.",
   },
   {
     slug: "templates",
     out: "templates.html",
-    title: "The Template Bundle — Called to Content",
+    title: "The ACE Carousel System — Called to Content",
     description:
-      "90 Canva carousel templates across aspirational, conversational and editorial styles, with storytelling prompts and a font and colour guide.",
+      "90 Canva carousel templates across aspirational, conversational and editorial styles, with storytelling prompts and a font and colour guide. Free for the first 10 members, or £39.99.",
   },
   {
     slug: "community",
     out: "community.html",
-    title: "The Members' Space — Called to Content",
+    title: "Called to Content Collective — Called to Content",
     description:
-      "A quiet members' space for events, recaps, templates, the course and real conversation. Preview the layout before the doors open.",
+      "Inside the Called to Content Collective: monthly masterclasses, event recaps, the ACE Carousel System and a members' community.",
   },
   {
     slug: "about",
@@ -73,9 +73,28 @@ const pages = [
   {
     slug: "course",
     out: "course.html",
-    title: "The Course — Coming 2026 — Called to Content",
+    title: "The Course — Coming soon 2027 — Called to Content",
     description:
-      "Find your voice. Build your rhythm. The Called to Content course is coming in 2026. Join the list to hear first.",
+      "Find your voice. Build your rhythm. The Called to Content course is coming soon in 2027.",
+  },
+  {
+    slug: "privacy",
+    out: "privacy.html",
+    title: "Privacy — Called to Content",
+    description: "How Called to Content handles your information.",
+  },
+  {
+    slug: "terms",
+    out: "terms.html",
+    title: "Terms — Called to Content",
+    description: "The terms for using the Called to Content website and membership.",
+  },
+  {
+    slug: "refund",
+    out: "refund.html",
+    title: "Cancellation & refunds — Called to Content",
+    description:
+      "Cancellation and refund policy for the Called to Content Collective and the ACE Carousel System.",
   },
   {
     slug: "not-found",
@@ -89,7 +108,7 @@ function navHtml(active) {
   return navItems
     .map((item) => {
       const current = item.slug === active ? ' aria-current="page"' : "";
-      const soon = item.soon ? ' <span class="nav-soon">Soon</span>' : "";
+      const soon = item.soon ? ' <span class="nav-soon">Soon 2027</span>' : "";
       return `<a href="${item.href}"${current}>${item.label}${soon}</a>`;
     })
     .join("\n        ");

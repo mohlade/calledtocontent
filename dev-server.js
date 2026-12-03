@@ -21,11 +21,11 @@ app.use(express.static(PUBLIC_DIR));
 function checkoutConfig() {
   return {
     checkout: {
-      tier1: process.env.KAJABI_CHECKOUT_TIER1 || "",
-      tier2: process.env.KAJABI_CHECKOUT_TIER2 || "",
-      coffee: process.env.KAJABI_CHECKOUT_COFFEE || "",
-      workshop: process.env.KAJABI_CHECKOUT_WORKSHOP || "",
       bundle: process.env.KAJABI_CHECKOUT_BUNDLE || "",
+    },
+    booking: {
+      coffee: process.env.LUMA_COFFEE_URL || "",
+      events: process.env.TICKETTAILOR_EVENTS_URL || "",
     },
     login: process.env.KAJABI_LOGIN_URL || "",
   };
@@ -88,6 +88,9 @@ app.get("/api/health", (_req, res) => {
     ),
     checkoutConfigured: Object.fromEntries(
       Object.entries(config.checkout).map(([key, value]) => [key, Boolean(value)])
+    ),
+    bookingConfigured: Object.fromEntries(
+      Object.entries(config.booking).map(([key, value]) => [key, Boolean(value)])
     ),
     loginConfigured: Boolean(config.login),
     time: new Date().toISOString(),
@@ -176,7 +179,7 @@ app.post("/api/kajabi/webhook", (req, res) => {
 });
 
 /* Clean URLs for the marketing pages. */
-const PAGES = ["membership", "events", "templates", "community", "about", "course"];
+const PAGES = ["membership", "events", "templates", "community", "about", "course", "privacy", "terms", "refund"];
 for (const page of PAGES) {
   app.get(`/${page}`, (_req, res) => {
     res.sendFile(path.join(PUBLIC_DIR, `${page}.html`));

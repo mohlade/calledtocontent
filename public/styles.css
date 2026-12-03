@@ -520,6 +520,18 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 .tier-featured .tier-list li { color: rgba(255, 253, 248, 0.88); }
 .tier-list .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--coral-deep); stroke-width: 2.2; }
 .tier-featured .tier-list .icon { color: var(--peach); }
+.tier-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.tier-grid-single .tier { padding: clamp(32px, 4vw, 54px); }
+.tier-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--coral-deep);
+}
+.tier-featured .tier-list li::before { background: var(--peach); }
 .membership-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
   max-width: 960px; margin: 28px auto 0; padding: 22px 28px;
@@ -922,7 +934,8 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
   color: var(--stone); border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s;
 }
 .footer-socials a:hover { color: var(--yellow); border-color: currentColor; }
-.footer-cols { display: grid; grid-template-columns: 0.7fr 0.7fr 1.3fr; gap: clamp(22px, 4vw, 54px); }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 4vw, 54px); }
+.footer-news { grid-column: 1 / -1; margin-top: 8px; }
 .footer-col h3 {
   font-family: var(--display); font-size: 0.68rem; font-weight: 500;
   letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 253, 248, 0.45); margin-bottom: 18px;
@@ -2056,5 +2069,167 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
   .member-photo-side img { aspect-ratio: 4 / 3; }
   .photo-gallery { columns: 1; }
   .photo-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+/* ============================================================
+   Legal pages
+   ============================================================ */
+.legal { background: var(--paper); }
+.legal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: start;
+}
+.legal-aside {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 2px;
+  padding-left: 22px;
+  border-left: 1px solid var(--line-strong);
+}
+.legal-aside .eyebrow { margin-bottom: 12px; }
+.legal-aside a {
+  padding: 5px 0;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+}
+.legal-aside a:hover { color: var(--coral-deep); border-bottom-color: currentColor; }
+.legal-body { max-width: 72ch; }
+.legal-body h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 26px;
+}
+.legal-body h3 {
+  margin: 38px 0 12px;
+  font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+}
+.legal-body p { color: var(--ink-2); line-height: 1.7; }
+.legal-body p + p { margin-top: 12px; }
+.legal-body a { color: var(--coral-deep); border-bottom: 1px solid currentColor; }
+.legal-notice {
+  margin-bottom: 30px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--coral);
+  background: var(--stone);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.legal-notice strong { color: var(--ink); }
+.legal-placeholder { color: var(--muted); font-style: italic; }
+.legal-quote {
+  margin: 0;
+  padding: 20px 24px;
+  border-left: 3px solid var(--coral);
+  background: var(--stone);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .legal-grid { grid-template-columns: 1fr; gap: 28px; }
+  .legal-aside { position: static; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0 0 18px; border-left: 0; border-bottom: 1px solid var(--line); }
+  .legal-aside .eyebrow { width: 100%; margin-bottom: 4px; }
+}
+
+/* ============================================================
+   Kajabi newsletter embed (footer)
+   ============================================================ */
+.kajabi-embed #kajabi-form,
+.kajabi-embed #kajabi-form * { box-sizing: border-box; }
+.kajabi-embed #kajabi-form {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(18px, 2.6vw, 24px);
+  border: 1px solid rgba(255, 253, 248, 0.16);
+  border-top: 2px solid var(--coral);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(216, 119, 96, 0.16), transparent 55%),
+    rgba(255, 253, 248, 0.04);
+  color: var(--white);
+  font-family: var(--text);
+}
+.kajabi-embed #kajabi-form .kajabi-form__content { max-width: none; }
+.kajabi-embed #kajabi-form .kajabi-form__title {
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--white);
+}
+.kajabi-embed #kajabi-form .kajabi-form__subtitle {
+  margin-bottom: 18px;
+  font-family: var(--text);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  text-align: left;
+  color: rgba(255, 253, 248, 0.56);
+}
+.kajabi-embed #kajabi-form .kajabi-form__subtitle p { margin: 0; }
+.kajabi-embed #kajabi-form fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.kajabi-embed #kajabi-form .kajabi-form__form-item { margin: 0; }
+.kajabi-embed #kajabi-form .kajabi-form__form-item:nth-child(3) { grid-column: 1; }
+.kajabi-embed #kajabi-form .kajabi-form__form-item:nth-child(4) { grid-column: 2; }
+.kajabi-embed #kajabi-form .kajabi-form__form-item input,
+.kajabi-embed #kajabi-form .kajabi-form__form-item select {
+  width: 100%;
+  height: auto;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 253, 248, 0.26);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--text);
+  font-size: 0.84rem;
+}
+.kajabi-embed #kajabi-form .kajabi-form__form-item input::placeholder { color: rgba(255, 253, 248, 0.42); }
+.kajabi-embed #kajabi-form .kajabi-form__form-item input:focus,
+.kajabi-embed #kajabi-form .kajabi-form__form-item select:focus {
+  outline: none;
+  border-bottom-color: var(--coral);
+}
+.kajabi-embed #kajabi-form .kajabi-form__form-item select { color: rgba(255, 253, 248, 0.75); }
+.kajabi-embed #kajabi-form .kajabi-form__form-item select option { color: var(--ink); background: var(--paper); }
+.kajabi-embed #kajabi-form .kajabi-form__btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coral) !important;
+  color: var(--ink) !important;
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kajabi-embed #kajabi-form .kajabi-form__btn:hover { background: var(--peach) !important; }
+
+@media (max-width: 560px) {
+  .kajabi-embed #kajabi-form fieldset { grid-template-columns: 1fr; }
+  .kajabi-embed #kajabi-form .kajabi-form__form-item:nth-child(3),
+  .kajabi-embed #kajabi-form .kajabi-form__form-item:nth-child(4) { grid-column: 1; }
 }
 

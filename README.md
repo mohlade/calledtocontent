@@ -1,8 +1,8 @@
 # Called to Content
 
-A premium, multi-page membership site for freelancers and creators. Static HTML,
-CSS and a little vanilla JavaScript, with **Kajabi** as the membership, checkout
-and course backend.
+A premium, multi-page membership site for freelancers, creators and founders.
+Static HTML, CSS and a little vanilla JavaScript, with **Kajabi** as the
+membership, checkout and course backend.
 
 ---
 
@@ -24,12 +24,15 @@ starts the Express server in watch mode.
 | URL | Page |
 | --- | --- |
 | `/` | Home |
-| `/membership` | Tiers, comparison and FAQ |
-| `/events` | Calendar, what a morning looks like, pricing |
-| `/templates` | Template bundle gallery and what's included |
-| `/community` | Members' space preview (dashboard, feed, events, recaps) |
+| `/membership` | One £49.99 membership, four benefits and FAQ |
+| `/events` | Coffee & Create, workshops and how booking works |
+| `/templates` | ACE Carousel System gallery and £39.99 bundle |
+| `/community` | Called to Content Collective members' space |
 | `/about` | Story, mission, values, contact |
-| `/course` | The course — premium "coming 2026" page |
+| `/course` | The course — "Coming soon 2027" |
+| `/privacy` | Privacy policy (wording pending) |
+| `/terms` | Terms and conditions (wording pending) |
+| `/refund` | Cancellation and refund policy |
 | `/404` | Branded not-found page |
 
 ---
@@ -64,17 +67,18 @@ All checkout and login URLs are read from `.env` at runtime, so you can connect
 Kajabi without touching the code or rebuilding:
 
 ```env
-KAJABI_CHECKOUT_TIER1=https://your-site.mykajabi.com/offers/.../checkout
-KAJABI_CHECKOUT_TIER2=https://your-site.mykajabi.com/offers/.../checkout
-KAJABI_CHECKOUT_COFFEE=https://your-site.mykajabi.com/offers/.../checkout
-KAJABI_CHECKOUT_WORKSHOP=https://your-site.mykajabi.com/offers/.../checkout
 KAJABI_CHECKOUT_BUNDLE=https://your-site.mykajabi.com/offers/.../checkout
-KAJABI_LOGIN_URL=https://your-site.mykajabi.com/login
+KAJABI_LOGIN_URL=https://your-site.mykajabi.com/community
+LUMA_COFFEE_URL=https://lu.ma/...
+TICKETTAILOR_EVENTS_URL=https://www.tickettailor.com/...
 ```
 
-The front end fetches `/api/config` and wires every `data-checkout` and
-`data-login` control automatically. Until a URL is set, the buttons show an
-honest notice rather than a dead link.
+The membership checkout is linked directly on `/membership`:
+`https://called-to-content.mykajabi.com/offers/cwL2bRfb/checkout`.
+
+The front end fetches `/api/config` and wires every `data-checkout`,
+`data-booking` and `data-login` control automatically. Until a URL is set, the
+buttons show an honest notice rather than a dead link.
 
 `KAJABI_CLIENT_ID` / `KAJABI_CLIENT_SECRET` enable the server-side Public API
 proxy at `/api/courses`. Secrets never reach the browser.
@@ -87,15 +91,20 @@ curl http://localhost:3000/api/config
 curl http://localhost:3000/api/courses
 ```
 
-### Launch list
+### Newsletter
 
-The footer newsletter and the course "Tell me first" form POST to `/api/notify`.
-Locally, entries are stored in `data/notifications.json` (git-ignored).
+The footer uses the Kajabi embed for the "Exclusive Access to CTC Events" form,
+so sign-ups land directly in Kajabi:
 
-On Vercel the filesystem is ephemeral, so set `NOTIFY_WEBHOOK_URL` to a Zapier,
-Make, Mailchimp or ConvertKit webhook that accepts a JSON POST of
-`{ email, source, at }`. Until that is set, the Vercel endpoint returns an honest
-"sign-ups aren't connected yet" message instead of pretending to save the email.
+```html
+<script src="https://called-to-content.mykajabi.com/forms/2149802624/embed.js"></script>
+```
+
+`/api/notify` remains available for any other webhook destination. Set
+`NOTIFY_WEBHOOK_URL` to a Zapier, Make, Mailchimp or ConvertKit webhook that
+accepts a JSON POST of `{ email, source, at }`. Until that is set, the endpoint
+returns an honest "sign-ups aren't connected yet" message instead of pretending
+to save the email.
 
 ---
 
