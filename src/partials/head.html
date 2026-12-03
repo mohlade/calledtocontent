@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <meta name="theme-color" content="#E5E0D6" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Poppins:wght@500;600;700&family=Questrial&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body id="top" class="{{BODYCLASS}}" data-page="{{PAGE}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ announcement ============ -->
+  <div class="announce" id="announce">
+    <p><span class="announce-dot"></span> Doors open 05.12.2026 &bull; memberships, events and templates</p>
+    <a href="/membership">See membership</a>
+    <button class="announce-close" id="announceClose" aria-label="Dismiss announcement"></button>
+  </div>
+
+  <!-- ============ header ============ -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Called to Content, home">
+        <img class="brand-logo brand-logo-light" src="/media/ctc-logo.png" alt="Called to Content" />
+        <img class="brand-logo brand-logo-dark" src="/media/ctc-logo-ink.png" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        {{NAV}}
+        <a class="nav-login" href="/community" data-login>Member login</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="/membership">Join CTC</a>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">

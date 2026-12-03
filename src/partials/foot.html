@@ -1,0 +1,81 @@
+  </main>
+
+  <!-- ============ footer ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Called to Content, home">
+            <img class="brand-logo footer-logo" src="/media/ctc-logo-cream.png" alt="Called to Content" />
+          </a>
+          <p>A membership for freelancers and creators turning their online presence into real opportunities.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/calledtocontent">Instagram</a>
+            <a href="https://www.tiktok.com/@calledtocontent">TikTok</a>
+            <a href="mailto:hello@calledtocontent.com">Email</a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <a href="/membership">Membership</a>
+            <a href="/events">Events</a>
+            <a href="/templates">Template bundle</a>
+            <a href="/community">Members' space</a>
+            <a href="/course">The course</a>
+          </div>
+          <div class="footer-col">
+            <h3>About</h3>
+            <a href="/about">Our story</a>
+            <a href="/membership#faq">FAQ</a>
+            <a href="/about#contact">Contact</a>
+            <a href="/community" data-login>Member login</a>
+          </div>
+          <div class="footer-col footer-news">
+            <h3>A letter, sometimes</h3>
+            <p>Notes on visibility, creativity and building a business that feels like you. No noise.</p>
+            <form class="newsletter" id="newsletter" data-source="footer">
+              <label class="sr-only" for="newsletterEmail">Email address</label>
+              <input id="newsletterEmail" type="email" placeholder="you@studio.com" required />
+              <button type="submit" aria-label="Subscribe">&rarr;</button>
+            </form>
+            <p class="newsletter-note" id="newsletterNote">One letter a month. Unsubscribe anytime.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">{{YEAR}}</span> Called to Content. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="/about#contact">Privacy</a>
+          <a href="/about#contact">Terms</a>
+          <a href="/about#contact">Refund policy</a>
+          <button class="back-top" type="button" id="backTop">Back to top</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ film modal ============ -->
+  <div class="modal-overlay" id="filmModal" hidden>
+    <div class="film-modal" role="dialog" aria-modal="true" aria-labelledby="filmTitle">
+      <button class="modal-close" id="filmClose" aria-label="Close film">Close</button>
+      <div class="film-frame">
+        <h2 id="filmTitle" class="sr-only">The Called to Content film</h2>
+        <video class="film-video" id="filmVideo" controls playsinline preload="none" poster="/media/ctc-poster.jpg">
+          <source src="/media/ctc-intro.mp4" type="video/mp4" />
+          <p>Your browser can't play this video. <a href="/media/ctc-intro.mp4">Download the film</a>.</p>
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot"></span><span id="toastText"></span>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
