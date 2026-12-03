@@ -1984,9 +1984,8 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 
 .member-photos {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-columns: 1fr;
   gap: 16px;
-  align-items: stretch;
 }
 .member-photo-main,
 .member-photo-side figure {
@@ -1998,65 +1997,61 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
 .member-photo-main img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 320px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 .member-photo-side {
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  min-height: 0;
 }
 .member-photo-side img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 150px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 35%;
 }
 .photo-gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .photo-gallery img {
   display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 35%;
   background: var(--stone);
 }
 
 .photo-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-top: clamp(28px, 4vw, 44px);
 }
 .photo-strip img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center 35%;
   background: var(--stone);
 }
 
 @media (max-width: 900px) {
-  .member-photos { grid-template-columns: 1fr; }
-  .member-photo-main img { min-height: 0; aspect-ratio: 3 / 2; }
-  .member-photo-side { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; }
-  .member-photo-side img { min-height: 0; aspect-ratio: 1 / 1; }
   .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
-  .member-photo-side { grid-template-columns: 1fr; }
-  .member-photo-side img { aspect-ratio: 4 / 3; }
-  .photo-gallery { grid-template-columns: 1fr; }
-  .photo-strip { grid-template-columns: 1fr; }
+  .member-photo-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 
 /* ============================================================
