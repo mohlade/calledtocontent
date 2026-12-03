@@ -6,10 +6,10 @@
   "description": "Called to Content membership site, with Kajabi as the membership and payment backend",
   "scripts": {
     "build": "node build.js",
-    "dev": "node build.js && node --watch server.js",
-    "start": "node build.js && node server.js"
+    "dev": "node build.js && node --watch dev-server.js",
+    "start": "node build.js && node dev-server.js"
   },
-  "dependencies": {
+  "devDependencies": {
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
   }
