@@ -27,7 +27,7 @@ function checkoutConfig() {
       coffee: process.env.LUMA_COFFEE_URL || "",
       events: process.env.TICKETTAILOR_EVENTS_URL || "",
     },
-    login: process.env.KAJABI_LOGIN_URL || "",
+    login: process.env.KAJABI_LOGIN_URL || "https://called-to-content.mykajabi.com/login",
   };
 }
 

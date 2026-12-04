@@ -14,7 +14,7 @@ const KAJABI = {
     coffee: "",    // Luma — Coffee & Create
     events: "",    // Ticket Tailor — online and face-to-face events
   },
-  login: "",       // Kajabi community / members' login URL
+  login: "https://called-to-content.mykajabi.com/login", // Kajabi members' login URL
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
