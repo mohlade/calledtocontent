@@ -24,10 +24,10 @@ starts the Express server in watch mode.
 | URL | Page |
 | --- | --- |
 | `/` | Home |
-| `/membership` | One £49.99 membership, four benefits and FAQ |
+| `/community` | The Collective — £49.99 membership, four benefits, FAQ, photos and community preview |
 | `/events` | Coffee & Create, workshops and how booking works |
 | `/templates` | ACE Carousel System gallery and £39.99 bundle |
-| `/community` | Called to Content Collective members' space |
+| `/newsletter` | Newsletter sign-up page (Kajabi form) |
 | `/about` | Story, mission, values, contact |
 | `/course` | The course — "Coming soon 2027" |
 | `/privacy` | Privacy policy (wording pending) |

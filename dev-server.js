@@ -179,12 +179,13 @@ app.post("/api/kajabi/webhook", (req, res) => {
 });
 
 /* Clean URLs for the marketing pages. */
-const PAGES = ["membership", "events", "templates", "community", "about", "course", "privacy", "terms", "refund"];
+const PAGES = ["events", "templates", "community", "newsletter", "about", "course", "privacy", "terms", "refund"];
 for (const page of PAGES) {
   app.get(`/${page}`, (_req, res) => {
     res.sendFile(path.join(PUBLIC_DIR, `${page}.html`));
   });
 }
+app.get("/membership", (_req, res) => res.redirect(301, "/community"));
 app.get("/home", (_req, res) => res.redirect(301, "/"));
 
 /* API 404s stay JSON; everything else gets the branded 404 page. */

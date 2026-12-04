@@ -2216,3 +2216,82 @@ h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
   .kajabi-embed #kajabi-form .kajabi-form__form-item:nth-child(4) { grid-column: 1; }
 }
 
+/* ============================================================
+   Newsletter page
+   ============================================================ */
+.newsletter-page { background: var(--paper); }
+.newsletter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.newsletter-copy h2 { margin: 14px 0 18px; font-size: clamp(2rem, 4vw, 3.2rem); max-width: 16ch; }
+.newsletter-copy h2 em { color: var(--coral-deep); font-style: italic; }
+.newsletter-copy > p { max-width: 52ch; color: var(--muted); }
+.newsletter-copy > p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.newsletter-list {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.newsletter-list li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.newsletter-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.newsletter-note { margin-top: 26px; font-size: 0.88rem; color: var(--muted); }
+.newsletter-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.newsletter-card {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(216, 119, 96, 0.12), transparent 55%),
+    var(--stone);
+  box-shadow: var(--shadow-sm);
+}
+.newsletter-card .kajabi-embed { width: 100%; }
+
+/* Light version of the Kajabi form for the newsletter page */
+.kajabi-embed-light #kajabi-form {
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--coral);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+}
+.kajabi-embed-light #kajabi-form .kajabi-form__title { color: var(--ink); }
+.kajabi-embed-light #kajabi-form .kajabi-form__subtitle { color: var(--muted); }
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item input,
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item select {
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item input::placeholder { color: var(--muted); }
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item input:focus,
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item select:focus { border-bottom-color: var(--coral-deep); }
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item select { color: var(--ink); }
+.kajabi-embed-light #kajabi-form .kajabi-form__form-item select option { color: var(--ink); background: var(--paper); }
+.kajabi-embed-light #kajabi-form .kajabi-form__btn { background: var(--coral) !important; color: var(--ink) !important; }
+.kajabi-embed-light #kajabi-form .kajabi-form__btn:hover { background: var(--peach) !important; }
+
+@media (max-width: 860px) {
+  .newsletter-grid { grid-template-columns: 1fr; gap: 34px; }
+}
+

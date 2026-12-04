@@ -19,10 +19,10 @@ const foot = fs.readFileSync(path.join(srcDir, "partials", "foot.html"), "utf8")
 
 const navItems = [
   { slug: "home", href: "/", label: "Home" },
-  { slug: "membership", href: "/membership", label: "Membership" },
   { slug: "events", href: "/events", label: "Events" },
   { slug: "templates", href: "/templates", label: "Templates" },
   { slug: "community", href: "/community", label: "Collective" },
+  { slug: "newsletter", href: "/newsletter", label: "Newsletter" },
   { slug: "about", href: "/about", label: "About" },
   { slug: "course", href: "/course", label: "Course", soon: true },
 ];
@@ -34,13 +34,6 @@ const pages = [
     title: "Called to Content — Membership for freelancers, creators and founders",
     description:
       "One membership at £49.99 a month: monthly group coaching, a 1-1 ACE content audit, event recaps and masterclasses, and the ACE Carousel System for the first 10 members.",
-  },
-  {
-    slug: "membership",
-    out: "membership.html",
-    title: "Membership — Called to Content",
-    description:
-      "The Called to Content Collective: one membership at £49.99 a month. Monthly group coaching, a 1-1 ACE content audit, event recaps and masterclasses, plus the ACE Carousel System for the first 10 members.",
   },
   {
     slug: "events",
@@ -59,9 +52,16 @@ const pages = [
   {
     slug: "community",
     out: "community.html",
-    title: "Called to Content Collective — Called to Content",
+    title: "The Collective — Called to Content",
     description:
-      "Inside the Called to Content Collective: monthly masterclasses, event recaps, the ACE Carousel System and a members' community.",
+      "The Called to Content Collective: one membership at £49.99 a month. Monthly group coaching, a 1-1 ACE content audit, event recaps and masterclasses, plus the ACE Carousel System for the first 10 creators who join.",
+  },
+  {
+    slug: "newsletter",
+    out: "newsletter.html",
+    title: "Newsletter — Called to Content",
+    description:
+      "Launch news, event dates, new templates and honest notes from Called to Content. Join the list.",
   },
   {
     slug: "about",

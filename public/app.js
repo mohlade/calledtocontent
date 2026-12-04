@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Checkout, booking and login links can be set in .env and are
    read from /api/config at runtime. Membership checkout is a
-   normal link on /membership; the rest are handled here.
+   normal link on the Collective page; the rest are handled here.
    ============================================================ */
 
 const KAJABI = {
@@ -72,7 +72,7 @@ function toast(message) {
     if (text) text.innerHTML = '<span class="announce-dot"></span> Membership is open &bull; one membership, one price';
     if (link) {
       link.textContent = "Join the Collective";
-      link.href = "/membership";
+      link.href = "https://called-to-content.mykajabi.com/offers/cwL2bRfb/checkout";
     }
   }
 })();
@@ -167,8 +167,8 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     toast(
       key === "coffee"
-        ? "Coffee & Create booking opens soon. Join the list in the footer to hear first."
-        : "Event booking opens soon. Join the list in the footer to hear first."
+        ? "Coffee & Create booking opens soon. Join the newsletter to hear first."
+        : "Event booking opens soon. Join the newsletter to hear first."
     );
     return;
   }
