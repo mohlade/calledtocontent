@@ -50,6 +50,14 @@ Do not edit the generated `public/*.html` files directly — edit the source in
 `src/` and rebuild. Styles and scripts (`public/styles.css`, `public/app.js`)
 are edited directly.
 
+### Editing on GitHub
+
+A GitHub Action in `.github/workflows/build-site.yml` rebuilds the site when
+source files change on `main`. That means a collaborator can edit text in
+`src/pages/`, `src/partials/` or `build.js` directly on GitHub, commit the
+change, and the action will run `npm run build` and commit the regenerated
+`public/*.html` files. Vercel then deploys the updated site.
+
 Media lives in `public/media/`:
 
 - `ctc-logo.png`, `ctc-logo-ink.png`, `ctc-logo-cream.png` — real CTC logos
